@@ -1,6 +1,6 @@
 import sys
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QDoubleSpinBox,
@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from about_window import AboutWindow
+from Body import Body
 from graph_window import GraphWindow
 
 
@@ -22,6 +23,18 @@ class HeatTransfer(QWidget):
         super().__init__()
         self.about_window = AboutWindow()
         self.graph_window = GraphWindow(self)
+
+        self.body1 = None
+        self.body2 = None
+        self.dt = 0.05
+        self.current_time = 0.0
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.timer_method)
+
         self.setupUI()
 
     def setupUI(self):
@@ -42,6 +55,7 @@ class HeatTransfer(QWidget):
         self.body_1_slider.setRange(0, 200)
         self.body_1_slider.setValue(200)
         self.body_1_slider.setFixedHeight(200)
+        self.body_1_slider.valueChanged.connect(self.left_temperature_changed)
         body_1_layout.addWidget(self.body_1_slider)
 
         self.body_1_visual = QLabel()
@@ -103,6 +117,7 @@ class HeatTransfer(QWidget):
         self.body_2_slider.setRange(0, 200)
         self.body_2_slider.setValue(0)
         self.body_2_slider.setFixedHeight(200)
+        self.body_2_slider.valueChanged.connect(self.right_temperature_changed)
         body_2_layout.addWidget(self.body_2_slider)
         top_row.addLayout(body_2_layout)
         main_layout.addLayout(top_row, 1)
@@ -148,6 +163,7 @@ class HeatTransfer(QWidget):
         self.start_button = QPushButton("Start")
         self.start_button.setObjectName("startButton")
         self.start_button.setCheckable(True)
+        self.start_button.clicked.connect(self.start_stop_button_method)
         action_buttons.addWidget(self.start_button)
 
         self.graphs_button = QPushButton("Graphs")
@@ -196,6 +212,111 @@ class HeatTransfer(QWidget):
 
         self.setLayout(main_layout)
 
+    def left_temperature_changed(self):
+        temp = self.body_1_slider.value()
+        self.body_1_temperature.setValue(temp)
+        red = int(temp * 255 / 200)
+        self.body_1_visual.setStyleSheet(
+            f"background-color: rgb({red}, 0, 0); border-radius: 14px; "
+            "border: 2px solid #d6c5b3;"
+        )
+
+    def right_temperature_changed(self):
+        temp = self.body_2_slider.value()
+        self.body_2_temperature.setValue(temp)
+        red = int(temp * 255 / 200)
+        self.body_2_visual.setStyleSheet(
+            f"background-color: rgb({red}, 0, 0); border-radius: 14px; "
+            "border: 2px solid #d6c5b3;"
+        )
+
+    def start_stop_button_method(self):
+        if self.start_button.isChecked():
+            self.start_button.setText("Stop")
+
+            m1 = self.body_1_mass.value()
+            c1 = self.body_1_heat_capacity.value()
+            t1 = self.body_1_temperature.value()
+
+            m2 = self.body_2_mass.value()
+            c2 = self.body_2_heat_capacity.value()
+            t2 = self.body_2_temperature.value()
+
+            self.body1 = Body(m1, c1, t1)
+            self.body2 = Body(m2, c2, t2)
+
+            self.current_time = 0.0
+            self.time_history = [0.0]
+            self.body1_temp_history = [t1]
+            self.body2_temp_history = [t2]
+
+            self.body_1_slider.setEnabled(False)
+            self.body_2_slider.setEnabled(False)
+            self.body_1_mass.setEnabled(False)
+            self.body_1_heat_capacity.setEnabled(False)
+            self.body_2_mass.setEnabled(False)
+            self.body_2_heat_capacity.setEnabled(False)
+            self.conductivity_input.setEnabled(False)
+
+            self.timer.start(int(self.dt * 1000))
+        else:
+            self.timer.stop()
+            self.start_button.setText("Start")
+
+            self.body_1_slider.setEnabled(True)
+            self.body_2_slider.setEnabled(True)
+            self.body_1_mass.setEnabled(True)
+            self.body_1_heat_capacity.setEnabled(True)
+            self.body_2_mass.setEnabled(True)
+            self.body_2_heat_capacity.setEnabled(True)
+            self.conductivity_input.setEnabled(True)
+
+    def timer_method(self):
+        sigma = self.conductivity_input.value()
+        t1 = self.body1.temperature
+        t2 = self.body2.temperature
+
+        i1 = sigma * (t2 - t1)
+        i2 = sigma * (t1 - t2)
+
+        dq1 = i1 * self.dt
+        dq2 = i2 * self.dt
+
+        new_t1 = self.body1.add_heat(dq1)
+        new_t2 = self.body2.add_heat(dq2)
+
+        self.current_time = self.current_time + self.dt
+        self.time_history.append(self.current_time)
+        self.body1_temp_history.append(new_t1)
+        self.body2_temp_history.append(new_t2)
+
+        self.body_1_slider.setValue(int(round(new_t1)))
+        self.body_2_slider.setValue(int(round(new_t2)))
+
+        self.body_1_temperature.setValue(new_t1)
+        self.body_2_temperature.setValue(new_t2)
+
+        red1 = int(new_t1 * 255 / 200)
+        if red1 < 0:
+            red1 = 0
+        if red1 > 255:
+            red1 = 255
+
+        red2 = int(new_t2 * 255 / 200)
+        if red2 < 0:
+            red2 = 0
+        if red2 > 255:
+            red2 = 255
+
+        self.body_1_visual.setStyleSheet(
+            f"background-color: rgb({red1}, 0, 0); border-radius: 14px; "
+            "border: 2px solid #d6c5b3;"
+        )
+        self.body_2_visual.setStyleSheet(
+            f"background-color: rgb({red2}, 0, 0); border-radius: 14px; "
+            "border: 2px solid #d6c5b3;"
+        )
+
     def open_about_window(self):
         self.about_window.show()
 
@@ -203,6 +324,7 @@ class HeatTransfer(QWidget):
         self.graph_window.show()
 
     def closeEvent(self, event):
+        self.timer.stop()
         self.about_window.close()
         self.graph_window.close()
         event.accept()
