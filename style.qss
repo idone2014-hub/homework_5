@@ -107,30 +107,38 @@ QPushButton#aboutButton:pressed {
     color: #fffdf9;
 }
 
+QSlider:vertical {
+    min-width: 28px;
+}
+
 QSlider::groove:vertical {
     background-color: #dfd3c3;
-    width: 6px;
-    border-radius: 3px;
+    width: 10px;
+    border-radius: 5px;
 }
 
 QSlider::sub-page:vertical {
-    background-color: #c25934;
-    border-radius: 3px;
+    background-color: #dfd3c3;
+    width: 10px;
+    border-radius: 5px;
 }
 
 QSlider::add-page:vertical {
-    background-color: #dfd3c3;
-    border-radius: 3px;
+    background-color: #c25934;
+    width: 10px;
+    border-radius: 5px;
 }
 
 QSlider::handle:vertical {
-    background-color: #fffdf9;
-    border: 1px solid #8c735b;
-    border-radius: 9px;
-    width: 18px;
-    height: 18px;
+    background-color: #6f4e37;
+    border: 2px solid #2b1d14;
+    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    margin: 0 -6px;
 }
 
 QSlider::handle:vertical:hover {
-    background-color: #fffdf9;
+    background-color: #8c5a3c;
+    border: 2px solid #c25934;
 }
