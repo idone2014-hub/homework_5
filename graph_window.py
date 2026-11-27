@@ -28,6 +28,8 @@ class GraphWindow(QWidget):
         axes.set_ylabel("Temperature (°C)")
         axes.set_xlim(0, 10)
         axes.set_ylim(0, 200)
+        figure.set_facecolor("#fffdf9")
+        axes.set_facecolor("#fffdf9")
         figure.tight_layout()
         figure.savefig("empty_plot.png")
         plt.close(figure)
@@ -37,7 +39,7 @@ class GraphWindow(QWidget):
         plot_label.setScaledContents(True)
         plot_label.setMinimumSize(540, 380)
         plot_label.setStyleSheet(
-            "background-color: #ffffff; border: 1px solid #cbd5e1; "
+            "background-color: #fffdf9; border: 1px solid #d6c5b3; "
             "border-radius: 5px;"
         )
         layout.addWidget(plot_label, 1)

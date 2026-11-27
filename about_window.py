@@ -31,8 +31,8 @@ class AboutWindow(QWidget):
         image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         image_label.setMinimumSize(420, 220)
         image_label.setStyleSheet(
-            "background-color: #ffffff; color: #475569; "
-            "border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px;"
+            "background-color: #fffdf9; color: #4a3525; "
+            "border: 1px solid #d6c5b3; border-radius: 6px; padding: 8px;"
         )
         pixmap = QPixmap("about_image.png")
         if not pixmap.isNull():
@@ -49,11 +49,12 @@ class AboutWindow(QWidget):
         layout.addWidget(image_label)
 
         repository_link = QLabel(
-            '<a href="https://github.com/idone2014-hub/homework_5">'
+            '<a href="https://github.com/idone2014-hub/homework_5" '
+            'style="color: #9a3412; font-weight: bold; text-decoration: underline;">'
             "https://github.com/idone2014-hub/homework_5</a>"
         )
         repository_link.setOpenExternalLinks(True)
-        repository_link.setStyleSheet("font-size: 14px;")
+        repository_link.setStyleSheet("font-size: 14px; color: #9a3412;")
         layout.addWidget(repository_link)
 
         close_layout = QHBoxLayout()

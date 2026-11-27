@@ -33,10 +33,11 @@ class HeatTransfer(QWidget):
         main_layout.setSpacing(22)
 
         top_row = QHBoxLayout()
-        top_row.setSpacing(24)
+        top_row.setSpacing(0)
 
         body_1_layout = QHBoxLayout()
         body_1_layout.setSpacing(12)
+        body_1_layout.setContentsMargins(0, 0, 0, 0)
         self.body_1_slider = QSlider(Qt.Orientation.Vertical)
         self.body_1_slider.setRange(0, 200)
         self.body_1_slider.setValue(200)
@@ -47,14 +48,15 @@ class HeatTransfer(QWidget):
         self.body_1_visual.setFixedSize(145, 200)
         self.body_1_visual.setStyleSheet(
             "background-color: rgb(255, 0, 0); border-radius: 14px; "
-            "border: 2px solid #cbd5e1;"
+            "border: 2px solid #d6c5b3;"
         )
         body_1_layout.addWidget(self.body_1_visual)
-        top_row.addLayout(body_1_layout, 1)
+        top_row.addLayout(body_1_layout)
 
         center_widget = QWidget()
         center_widget.setFixedHeight(200)
         center_layout = QVBoxLayout()
+        center_layout.setContentsMargins(0, 0, 0, 0)
         center_layout.setSpacing(8)
         center_layout.addStretch()
         conductivity_label = QLabel("Conductivity")
@@ -66,31 +68,34 @@ class HeatTransfer(QWidget):
         self.conductivity_input.setValue(1.00)
         self.conductivity_input.setDecimals(2)
         self.conductivity_input.setSuffix(" J/s°C")
-        center_layout.addWidget(self.conductivity_input)
-
-        bridge_label = QLabel("→")
-        bridge_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        bridge_label.setFixedHeight(26)
-        bridge_label.setStyleSheet(
-            "background-color: #cbd5e1; border-top: 2px solid #94a3b8; "
-            "border-bottom: 2px solid #94a3b8; color: #0f172a; font-size: 18px;"
+        center_layout.addWidget(
+            self.conductivity_input, alignment=Qt.AlignmentFlag.AlignHCenter
         )
-        center_layout.addWidget(bridge_label)
+
+        self.bridge_label = QLabel("→")
+        self.bridge_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.bridge_label.setFixedHeight(26)
+        self.bridge_label.setStyleSheet(
+            "background-color: #cbbba8; border-top: 2px solid #a89682; "
+            "border-bottom: 2px solid #a89682; color: #2b1d14; font-size: 18px;"
+        )
+        center_layout.addWidget(self.bridge_label)
 
         bridge_caption = QLabel("Conductivity Bridge")
         bridge_caption.setAlignment(Qt.AlignmentFlag.AlignCenter)
         center_layout.addWidget(bridge_caption)
         center_layout.addStretch()
         center_widget.setLayout(center_layout)
-        top_row.addWidget(center_widget, 2, Qt.AlignmentFlag.AlignVCenter)
+        top_row.addWidget(center_widget, 1, Qt.AlignmentFlag.AlignVCenter)
 
         body_2_layout = QHBoxLayout()
         body_2_layout.setSpacing(12)
+        body_2_layout.setContentsMargins(0, 0, 0, 0)
         self.body_2_visual = QLabel()
         self.body_2_visual.setFixedSize(145, 200)
         self.body_2_visual.setStyleSheet(
             "background-color: rgb(0, 0, 0); border-radius: 14px; "
-            "border: 2px solid #cbd5e1;"
+            "border: 2px solid #d6c5b3;"
         )
         body_2_layout.addWidget(self.body_2_visual)
 
@@ -99,7 +104,7 @@ class HeatTransfer(QWidget):
         self.body_2_slider.setValue(0)
         self.body_2_slider.setFixedHeight(200)
         body_2_layout.addWidget(self.body_2_slider)
-        top_row.addLayout(body_2_layout, 1)
+        top_row.addLayout(body_2_layout)
         main_layout.addLayout(top_row, 1)
 
         controls_row = QHBoxLayout()
@@ -188,16 +193,6 @@ class HeatTransfer(QWidget):
         body_2_parameters.addWidget(body_2_heat_capacity_label, 2, 1)
         controls_row.addLayout(body_2_parameters, 1)
         main_layout.addLayout(controls_row)
-
-        footer_layout = QHBoxLayout()
-        github_link = QLabel(
-            'GitHub Project: <a href="https://github.com/idone2014-hub/homework_5">'
-            "https://github.com/idone2014-hub/homework_5</a>"
-        )
-        github_link.setOpenExternalLinks(True)
-        github_link.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        footer_layout.addWidget(github_link)
-        main_layout.addLayout(footer_layout)
 
         self.setLayout(main_layout)
 
