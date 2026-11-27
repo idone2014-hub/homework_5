@@ -142,3 +142,39 @@ QSlider::handle:vertical:hover {
     background-color: #8c5a3c;
     border: 2px solid #c25934;
 }
+
+
+QPushButton#resetButton {
+    background-color: #8c5a3c;
+    color: #fffdf9;
+}
+
+QPushButton#resetButton:hover {
+    background-color: #6f4e37;
+    color: #fffdf9;
+}
+
+QPushButton#resetButton:pressed {
+    background-color: #543927;
+    color: #fffdf9;
+}
+
+QCheckBox {
+    color: #4a3525;
+    font-size: 14px;
+    font-weight: bold;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 2px solid #6f4e37;
+    background-color: #fffdf9;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #2d6a4f;
+    border: 2px solid #1b4332;
+}
