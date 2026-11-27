@@ -1,0 +1,106 @@
+QWidget {
+    background-color: #f4f7fb;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+QLabel {
+    color: #0f172a;
+    font-size: 15px;
+}
+
+QDoubleSpinBox,
+QComboBox {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: bold;
+}
+
+QDoubleSpinBox:read-only {
+    background-color: #e2e8f0;
+}
+
+QPushButton {
+    background-color: #475569;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+QPushButton:checked {
+    color: #ffffff;
+}
+
+QPushButton#startButton {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+QPushButton#startButton:hover {
+    background-color: #15803d;
+    color: #ffffff;
+}
+
+QPushButton#startButton:checked {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+QPushButton#graphsButton {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+QPushButton#graphsButton:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+QPushButton#aboutButton {
+    background-color: #475569;
+    color: #ffffff;
+}
+
+QPushButton#aboutButton:hover {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+QSlider::groove:vertical {
+    background-color: #cbd5e1;
+    width: 6px;
+    border-radius: 3px;
+}
+
+QSlider::sub-page:vertical {
+    background-color: #3b82f6;
+    border-radius: 3px;
+}
+
+QSlider::add-page:vertical {
+    background-color: #cbd5e1;
+    border-radius: 3px;
+}
+
+QSlider::handle:vertical {
+    background-color: #ffffff;
+    border: 1px solid #94a3b8;
+    border-radius: 9px;
+    width: 18px;
+    height: 18px;
+}
+
+QSlider::handle:vertical:hover {
+    background-color: #f8fafc;
+}

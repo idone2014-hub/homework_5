@@ -18,12 +18,6 @@ class GraphWindow(QWidget):
 
     def setupUI(self):
         self.setWindowTitle("Graph Window")
-        self.setStyleSheet(
-            "QWidget { background-color: #f3f6fa; color: #1f2937; }"
-            "QLabel { color: #1f2937; }"
-            "QPushButton { background-color: #2457a7; color: white; "
-            "border: 1px solid #194783; border-radius: 5px; padding: 8px; }"
-        )
 
         layout = QHBoxLayout()
         layout.setContentsMargins(20, 20, 20, 20)
@@ -43,7 +37,7 @@ class GraphWindow(QWidget):
         plot_label.setScaledContents(True)
         plot_label.setMinimumSize(540, 380)
         plot_label.setStyleSheet(
-            "background-color: white; border: 1px solid #cbd5e1; "
+            "background-color: #ffffff; border: 1px solid #cbd5e1; "
             "border-radius: 5px;"
         )
         layout.addWidget(plot_label, 1)

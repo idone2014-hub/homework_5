@@ -10,24 +10,18 @@ class AboutWindow(QWidget):
 
     def setupUI(self):
         self.setWindowTitle("About - Heat Conduction")
-        self.setStyleSheet(
-            "QWidget { background-color: #f3f6fa; color: #1f2937; }"
-            "QLabel { color: #1f2937; }"
-            "QPushButton { background-color: #2457a7; color: white; "
-            "border: 1px solid #194783; border-radius: 5px; padding: 8px 18px; }"
-        )
 
         layout = QVBoxLayout()
         layout.setContentsMargins(28, 24, 28, 24)
         layout.setSpacing(14)
 
-        title = QLabel("Heat Conduction Simulator")
-        title.setStyleSheet("font-size: 23px; font-weight: bold; color: #17365f;")
+        title = QLabel("Heat Conduction Simulation")
+        title.setStyleSheet("font-size: 23px; font-weight: bold;")
         layout.addWidget(title)
 
         description = QLabel(
-            "Explore how heat moves between bodies at different temperatures. "
-            "This simulator was written by Ido Nesher."
+            "A visual introduction to heat transfer between two bodies with "
+            "different temperatures."
         )
         description.setWordWrap(True)
         description.setStyleSheet("font-size: 14px;")
@@ -37,7 +31,7 @@ class AboutWindow(QWidget):
         image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         image_label.setMinimumSize(420, 220)
         image_label.setStyleSheet(
-            "background-color: white; color: #64748b; "
+            "background-color: #ffffff; color: #475569; "
             "border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px;"
         )
         pixmap = QPixmap("about_image.png")
@@ -55,10 +49,11 @@ class AboutWindow(QWidget):
         layout.addWidget(image_label)
 
         repository_link = QLabel(
-            '<a href="https://github.com/idone2014-hub">GitHub Repository</a>'
+            '<a href="https://github.com/idone2014-hub/homework_5">'
+            "https://github.com/idone2014-hub/homework_5</a>"
         )
         repository_link.setOpenExternalLinks(True)
-        repository_link.setStyleSheet("font-size: 14px; color: #1456a0;")
+        repository_link.setStyleSheet("font-size: 14px;")
         layout.addWidget(repository_link)
 
         close_layout = QHBoxLayout()
