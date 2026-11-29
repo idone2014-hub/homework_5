@@ -34,7 +34,7 @@ class AboutWindow(QWidget):
             "background-color: #fffdf9; color: #4a3525; "
             "border: 1px solid #d6c5b3; border-radius: 6px; padding: 8px;"
         )
-        pixmap = QPixmap("about_image.png")
+        pixmap = QPixmap("profile.jpg")
         if not pixmap.isNull():
             image_label.setPixmap(
                 pixmap.scaled(
@@ -65,4 +65,3 @@ class AboutWindow(QWidget):
         layout.addLayout(close_layout)
 
         self.setLayout(layout)
-
